@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -17,8 +17,10 @@ import { PERSONAL_INFO, SOCIAL_LINKS } from '../data/portfolioData';
 import { useTypewriter } from '../hooks/useTypewriter';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
+import { ResumeModal } from '../components/common/ResumeModal';
 
 export const Hero: React.FC = () => {
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
   const { text: typedRole } = useTypewriter({
     words: PERSONAL_INFO.roles,
     typingSpeed: 70,
@@ -43,17 +45,7 @@ export const Hero: React.FC = () => {
   };
 
   const handleDownloadCV = () => {
-    const resumeText = `CURRICULUM VITAE - ${PERSONAL_INFO.name}\n${PERSONAL_INFO.education}\nEmail: ${PERSONAL_INFO.email}\nWhatsApp: ${PERSONAL_INFO.phone}\nGitHub: https://github.com/Riierr\nLinkedIn: https://www.linkedin.com/in/muharrirrajuddin911/\nInstagram: https://www.instagram.com/muharrir_rajuddin/\n\nPROFIL PROFESIONAL:\n${PERSONAL_INFO.shortBio}\n${PERSONAL_INFO.fullBio}\n\nKEAHLIAN UTAMA:\n- Frontend: HTML5, CSS3, JavaScript, TypeScript, React.js, Tailwind CSS, Bootstrap\n- Backend: PHP, Laravel, Node.js, Express.js, RESTful API\n- Database: MySQL, PostgreSQL\n- Data & ML: Python, Pandas, NumPy, Scikit-learn, Algoritma C4.5, K-Means, ARIMA, LSTM\n- Tools & Platform: Git, GitHub, VS Code, Figma, Google Colab, Streamlit, Laragon\n\nPENGALAMAN:\n1. Peserta Magang Nasional @ BPS (Badan Pusat Statistik) Kabupaten Aceh Utara\n   - Pengolahan data statistik dan administrasi.\n   - Perancangan konsep website sistem informasi peserta magang (absensi, biodata, surat masuk/keluar).\n2. Sarjana Komputer (S.Kom) - S1 Teknik Informatika (IPK 3.65)\n   - Skripsi: "Implementasi Model Algoritma C4.5 untuk Klasifikasi Status Stunting di Kabupaten Aceh Utara"`;
-    
-    const blob = new Blob([resumeText], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `CV_${PERSONAL_INFO.name.replace(/[^a-zA-Z0-9]/g, '_')}.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    setIsResumeModalOpen(true);
   };
 
   return (
@@ -296,6 +288,12 @@ export const Hero: React.FC = () => {
             <ChevronDown size={18} className="animate-bounce text-sky-600" />
           </button>
         </div>
+
+        {/* Resume PDF Preview & Download Modal */}
+        <ResumeModal
+          isOpen={isResumeModalOpen}
+          onClose={() => setIsResumeModalOpen(false)}
+        />
       </div>
     </section>
   );

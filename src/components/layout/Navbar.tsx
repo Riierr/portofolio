@@ -20,21 +20,23 @@ export const Navbar: React.FC = () => {
 
   const handleNavClick = (e: React.MouseEvent, href: string) => {
     e.preventDefault();
-    setIsMobileMenuOpen(false);
     const targetId = href.replace('#', '');
-    const element = document.getElementById(targetId);
-    if (element) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
+    setIsMobileMenuOpen(false);
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
-    }
+    // Timeout allows mobile drawer animation to collapse so element position is 100% accurate
+    setTimeout(() => {
+      const element = document.getElementById(targetId);
+      if (element) {
+        const navHeight = 70;
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth',
+        });
+      }
+    }, 120);
   };
 
   return (
@@ -148,10 +150,10 @@ export const Navbar: React.FC = () => {
                     key={item.name}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
-                    className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
+                    className={`flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-bold transition-all cursor-pointer select-none active:scale-[0.99] touch-manipulation ${
                       isActive
-                        ? 'bg-sky-50 text-sky-700 border border-sky-200'
-                        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                        ? 'bg-sky-50 text-sky-700 border border-sky-200 shadow-xs'
+                        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 active:bg-slate-100'
                     }`}
                   >
                     <span>{item.name}</span>

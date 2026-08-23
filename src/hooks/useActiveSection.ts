@@ -25,7 +25,7 @@ export function useActiveSection(sectionIds: string[], offset: number = 200): st
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // Initial check
+    handleScroll(); // Pengecekan awal saat komponen dimuat
 
     return () => window.removeEventListener('scroll', handleScroll);
   }, [sectionIds, offset]);

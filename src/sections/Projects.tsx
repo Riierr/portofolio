@@ -33,7 +33,7 @@ export const Projects: React.FC = () => {
     <section id="projects" className="relative py-24 md:py-32 overflow-hidden bg-slate-50/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Header */}
+        {/* Header Bagian / Judul Section */}
         <SectionHeader
           badgeText="PORTOFOLIO PROYEK"
           title="Project Pilihan &"
@@ -41,7 +41,7 @@ export const Projects: React.FC = () => {
           subtitle="Implementasi nyata dari perancangan sistem informasi berbasis web, penelitian klasifikasi data mining C4.5, dan eksplorasi machine learning."
         />
 
-        {/* Filter Navigation */}
+        {/* Navigasi Filter Kategori */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 mb-14">
           {filterOptions.map((opt) => (
             <button
@@ -58,7 +58,7 @@ export const Projects: React.FC = () => {
           ))}
         </div>
 
-        {/* Projects Cards Grid */}
+        {/* Grid Kartu Proyek */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProjects.map((project, idx) => (
             <motion.div
@@ -69,7 +69,7 @@ export const Projects: React.FC = () => {
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               className="group rounded-3xl bg-white border border-slate-200 shadow-soft-sm overflow-hidden flex flex-col hover:border-sky-400 hover:shadow-soft-xl transition-all duration-300"
             >
-              {/* Thumbnail Container */}
+              {/* Area Gambar Sampul Proyek */}
               <div className="relative h-52 w-full overflow-hidden bg-slate-100">
                 <img
                   src={project.image}
@@ -79,7 +79,7 @@ export const Projects: React.FC = () => {
                 
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent opacity-60" />
 
-                {/* Badges Overlay */}
+                {/* Lencana Kategori & Status */}
                 <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
                   <Badge variant="cyan" size="sm" dot className="bg-white/90 text-sky-800 border-white/90">
                     {project.category.toUpperCase()}
@@ -91,7 +91,7 @@ export const Projects: React.FC = () => {
                   )}
                 </div>
 
-                {/* Hover Action Overlay */}
+                {/* Lapisan Aksi Saat Hover */}
                 <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 backdrop-blur-xs transition-opacity duration-300 flex items-center justify-center gap-3">
                   <button
                     onClick={() => handleOpenModal(project)}
@@ -103,7 +103,7 @@ export const Projects: React.FC = () => {
                 </div>
               </div>
 
-              {/* Project Card Content */}
+              {/* Konten Informasi Proyek */}
               <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
                 <div className="space-y-3">
                   <h3
@@ -118,7 +118,7 @@ export const Projects: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Tech Stack Chips */}
+                {/* Tag Teknologi yang Digunakan */}
                 <div className="space-y-4 pt-2 border-t border-slate-100">
                   <div className="flex flex-wrap gap-1.5">
                     {project.tags.slice(0, 4).map((tag) => (
@@ -136,7 +136,7 @@ export const Projects: React.FC = () => {
                     )}
                   </div>
 
-                  {/* Actions Links */}
+                  {/* Tautan Aksi (Demo & Repositori) */}
                   <div className="flex items-center justify-between gap-2 pt-1">
                     <div className="flex items-center gap-2">
                       {project.demoUrl && (
@@ -176,14 +176,14 @@ export const Projects: React.FC = () => {
           ))}
         </div>
 
-        {/* Detail Modal Component */}
+        {/* Komponen Modal Detail Proyek */}
         <ProjectModal
           project={selectedProject}
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
         />
 
-        {/* GitHub Repositories Prompt Banner */}
+        {/* Banner Ajakan Eksplorasi GitHub */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}

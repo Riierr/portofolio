@@ -43,12 +43,14 @@ export const Contact: React.FC = () => {
 
     setIsSubmitting(true);
 
-    // Simulate sending with network latency
+    setIsSubmitting(true);
+
+    // Simulasikan pengiriman pesan dengan jeda waktu jaringan
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
 
-      // Trigger celebratory confetti
+      // Tampilkan efek animasi confetti perayaan
       try {
         confetti({
           particleCount: 75,
@@ -57,7 +59,7 @@ export const Contact: React.FC = () => {
           colors: ['#0284c7', '#2563eb', '#4f46e5', '#7c3aed'],
         });
       } catch (err) {
-        // Fallback silently if confetti unsupported
+        // Tangani error secara hening jika confetti tidak didukung
       }
 
       setFormData({
@@ -76,8 +78,8 @@ export const Contact: React.FC = () => {
   return (
     <section id="contact" className="relative py-24 md:py-32 overflow-hidden bg-slate-50/70">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
+
+        {/* Header Bagian / Judul Section */}
         <SectionHeader
           badgeText="HUBUNGI SAYA"
           title="Mari Terhubung &"
@@ -86,8 +88,8 @@ export const Contact: React.FC = () => {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          
-          {/* Left Column: Direct Contact Cards & Quick Connect */}
+
+          {/* Kolom Kiri: Kartu Kontak Langsung & Tautan Cepat */}
           <motion.div
             initial={{ opacity: 0, x: -25 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -95,7 +97,7 @@ export const Contact: React.FC = () => {
             transition={{ duration: 0.6 }}
             className="lg:col-span-5 space-y-6"
           >
-            {/* Quick Status Card */}
+            {/* Kartu Status Kesiapan Kerja */}
             <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-soft-sm space-y-4">
               <div className="flex items-center gap-2">
                 <Badge variant="emerald" dot size="sm" className="font-bold">
@@ -108,17 +110,17 @@ export const Contact: React.FC = () => {
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Sebagai Fresh Graduate S1 Teknik Informatika (IPK 3.65), saya siap untuk posisi <strong>Junior Web Developer</strong>, <strong>Frontend / Backend Engineer</strong>, atau <strong>Data Analyst</strong> secara Full-time, On-site maupun Remote.
               </p>
-              
+
               <div className="flex items-center gap-2 text-xs text-slate-500 font-mono pt-1">
                 <Clock size={14} className="text-sky-600" />
                 <span>Waktu respon rata-rata: &lt; 24 jam</span>
               </div>
             </div>
 
-            {/* Direct Contact Action Tiles */}
+            {/* Panel Aksi Kontak Langsung */}
             <div className="space-y-3">
-              
-              {/* Email Tile with Copy Button */}
+
+              {/* Panel Email dengan Tombol Salin */}
               <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-soft-sm flex items-center justify-between group">
                 <div className="flex items-center gap-3.5">
                   <div className="p-2.5 rounded-xl bg-sky-50 text-sky-700 border border-sky-200">
@@ -153,7 +155,7 @@ export const Contact: React.FC = () => {
                 </button>
               </div>
 
-              {/* WhatsApp Tile */}
+              {/* Panel WhatsApp */}
               <a
                 href={PERSONAL_INFO.phone ? `https://wa.me/${PERSONAL_INFO.phone.replace(/[^0-9]/g, '')}` : '#'}
                 target="_blank"
@@ -176,7 +178,7 @@ export const Contact: React.FC = () => {
                 </span>
               </a>
 
-              {/* Location Tile */}
+              {/* Panel Lokasi / Domisili */}
               <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-soft-sm flex items-center gap-3.5">
                 <div className="p-2.5 rounded-lg bg-purple-50 text-purple-700 border border-purple-200">
                   <MapPin size={18} />
@@ -191,7 +193,7 @@ export const Contact: React.FC = () => {
 
             </div>
 
-            {/* Social Network Bar */}
+            {/* Bilah Tautan Media Sosial */}
             <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-soft-sm space-y-2">
               <span className="text-xs font-bold text-slate-700 block">
                 Temukan Saya di Platform Lain:
@@ -216,7 +218,7 @@ export const Contact: React.FC = () => {
 
           </motion.div>
 
-          {/* Right Column: Contact Form */}
+          {/* Kolom Kanan: Formulir Kontak */}
           <motion.div
             initial={{ opacity: 0, x: 25 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -225,8 +227,8 @@ export const Contact: React.FC = () => {
             className="lg:col-span-7"
           >
             <div className="rounded-3xl p-6 sm:p-8 border border-slate-200 bg-white shadow-soft-xl relative">
-              
-              {/* Success Notification Alert */}
+
+              {/* Notifikasi Pesan Berhasil Terkirim */}
               {isSubmitted && (
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
@@ -243,7 +245,7 @@ export const Contact: React.FC = () => {
 
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* Name Input */}
+                  {/* Input Nama Lengkap */}
                   <div className="space-y-1.5">
                     <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                       Nama Lengkap <span className="text-rose-500">*</span>
@@ -259,7 +261,7 @@ export const Contact: React.FC = () => {
                     />
                   </div>
 
-                  {/* Email Input */}
+                  {/* Input Alamat Email */}
                   <div className="space-y-1.5">
                     <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                       Alamat Email <span className="text-rose-500">*</span>
@@ -276,7 +278,7 @@ export const Contact: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Subject Selector */}
+                {/* Pemilih Subjek / Keperluan Pesan */}
                 <div className="space-y-1.5">
                   <label htmlFor="subject" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                     Tujuan Pesan / Subjek
@@ -295,7 +297,7 @@ export const Contact: React.FC = () => {
                   </select>
                 </div>
 
-                {/* Message Textarea */}
+                {/* Area Teks Pesan */}
                 <div className="space-y-1.5">
                   <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                     Isi Pesan <span className="text-rose-500">*</span>
@@ -311,7 +313,7 @@ export const Contact: React.FC = () => {
                   />
                 </div>
 
-                {/* Submit Button */}
+                {/* Tombol Kirim Pesan */}
                 <Button
                   variant="primary"
                   size="lg"

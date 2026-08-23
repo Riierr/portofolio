@@ -26,10 +26,10 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="relative border-t border-slate-200 bg-white text-slate-600 overflow-hidden z-10">
-      {/* Top Pre-Footer Call To Action Section */}
+      {/* Bagian Pre-Footer Call To Action (CTA) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
         <div className="rounded-3xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-700 p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
-          {/* Subtle decorative circles */}
+          {/* Lingkaran dekoratif latar belakang */}
           <div className="absolute -top-16 -right-16 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
           <div className="absolute -bottom-16 -left-16 w-64 h-64 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none" />
 
@@ -63,10 +63,10 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Footer Links */}
+      {/* Tautan Utama Footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-          {/* Brand & Bio */}
+          {/* Profil & Bio Singkat */}
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl overflow-hidden border border-slate-200 shadow-xs bg-slate-950 flex items-center justify-center shrink-0">
@@ -109,7 +109,7 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Quick Navigation */}
+          {/* Navigasi Cepat */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4">
               Navigasi Cepat
@@ -130,7 +130,7 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Contact Details */}
+          {/* Detail Kontak */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4">
               Informasi Kontak
@@ -157,7 +157,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Copyright & Credit */}
+        {/* Hak Cipta & Kredit Bagian Bawah */}
         <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {currentYear} {PERSONAL_INFO.name}. All rights reserved.</p>
           <p className="flex items-center gap-1.5">

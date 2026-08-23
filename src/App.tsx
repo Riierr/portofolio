@@ -16,17 +16,17 @@ import { Contact } from './sections/Contact';
 export const App: React.FC = () => {
   return (
     <div className="relative min-h-screen bg-[#f8fafc] text-slate-800 overflow-x-hidden">
-      {/* Background Visual Effects */}
+      {/* Efek Visual Latar Belakang */}
       <GlowSpotlight />
       <ParticleCanvas />
 
-      {/* Top Scroll Indicator */}
+      {/* Indikator Progres Scroll Bagian Atas */}
       <ScrollProgress />
 
-      {/* Navigation Header */}
+      {/* Header Navigasi */}
       <Navbar />
 
-      {/* Main Page Sections */}
+      {/* Bagian Utama Halaman */}
       <main className="relative z-10">
         <Hero />
         <About />
@@ -36,10 +36,10 @@ export const App: React.FC = () => {
         <Contact />
       </main>
 
-      {/* Footer with Pre-Footer CTA */}
+      {/* Footer dan Ajakan Bertindak (CTA) */}
       <Footer />
 
-      {/* Floating Action Button */}
+      {/* Tombol Aksi Melayang (Kembali ke Atas) */}
       <BackToTop />
     </div>
   );

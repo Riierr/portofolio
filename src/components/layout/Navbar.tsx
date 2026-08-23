@@ -23,7 +23,7 @@ export const Navbar: React.FC = () => {
     const targetId = href.replace('#', '');
     setIsMobileMenuOpen(false);
 
-    // Timeout allows mobile drawer animation to collapse so element position is 100% accurate
+    // Jeda waktu agar animasi laci menu mobile selesai menutup sehingga kalkulasi posisi scroll akurat
     setTimeout(() => {
       const element = document.getElementById(targetId);
       if (element) {
@@ -49,7 +49,7 @@ export const Navbar: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Logo / Personal Brand */}
+          {/* Logo / Identitas Personal */}
           <a
             href="#hero"
             onClick={(e) => handleNavClick(e, '#hero')}
@@ -73,7 +73,7 @@ export const Navbar: React.FC = () => {
             </div>
           </a>
 
-          {/* Desktop Navigation */}
+          {/* Menu Navigasi Desktop */}
           <nav className="hidden md:flex items-center gap-1 bg-white/80 p-1.5 rounded-full border border-slate-200/90 shadow-xs backdrop-blur-md">
             {NAV_ITEMS.map((item) => {
               const sectionId = item.href.replace('#', '');
@@ -103,7 +103,7 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Desktop Right CTA */}
+          {/* Tombol CTA Desktop */}
           <div className="hidden md:flex items-center gap-3">
             <Button
               variant="outline"
@@ -117,7 +117,7 @@ export const Navbar: React.FC = () => {
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Tombol Buka/Tutup Menu Mobile */}
           <div className="flex md:hidden items-center gap-2">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -130,7 +130,7 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Panel Menu Dropdown Mobile */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div

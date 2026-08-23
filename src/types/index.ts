@@ -13,7 +13,7 @@ export interface StatItem {
 
 export interface SkillItem {
   name: string;
-  level: number; // 1-100 or rating
+  level: number; // Skala 1-100 atau tingkat kemahiran
   tag: string;
   isPopular?: boolean;
 }

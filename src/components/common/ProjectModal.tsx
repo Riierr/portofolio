@@ -36,7 +36,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-          {/* Backdrop */}
+          {/* Latar Belakang Redup (Backdrop) */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -45,7 +45,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm"
           />
 
-          {/* Modal Container */}
+          {/* Kontainer Modal */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 15 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -53,7 +53,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
             className="relative w-full max-w-3xl rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-2xl z-10 my-auto max-h-[90vh] flex flex-col"
           >
-            {/* Header / Thumbnail Area */}
+            {/* Area Header / Gambar Sampul Proyek */}
             <div className="relative h-56 sm:h-72 w-full overflow-hidden bg-slate-100 flex-shrink-0">
               <img
                 src={project.image}
@@ -62,7 +62,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent" />
 
-              {/* Close Button */}
+              {/* Tombol Tutup Modal */}
               <button
                 onClick={onClose}
                 className="absolute top-4 right-4 p-2 rounded-full bg-white/90 text-slate-700 hover:text-slate-950 hover:bg-white transition-colors shadow-md"
@@ -71,7 +71,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 <X size={20} />
               </button>
 
-              {/* Category Pill */}
+              {/* Lencana Kategori Proyek */}
               <div className="absolute bottom-4 left-6">
                 <Badge variant="cyan" dot className="bg-white/90 text-sky-800 border-white/80">
                   {project.category.toUpperCase()} PROJECT
@@ -79,7 +79,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </div>
             </div>
 
-            {/* Modal Body */}
+            {/* Isi Konten Modal */}
             <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
               <div>
                 <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
@@ -90,7 +90,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 </p>
               </div>
 
-              {/* Engineering Highlights */}
+              {/* Sorotan Fitur & Pencapaian Utama */}
               <div className="bg-slate-50 p-5 rounded-xl border border-slate-100">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-sky-700 mb-3 flex items-center gap-2">
                   <Sparkles size={16} /> Fitur & Pencapaian Utama
@@ -105,7 +105,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 </ul>
               </div>
 
-              {/* Tech Stack Badges */}
+              {/* Daftar Teknologi / Tech Stack */}
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
                   Teknologi yang Digunakan
@@ -122,7 +122,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 </div>
               </div>
 
-              {/* Action Buttons */}
+              {/* Tombol Aksi (Demo & Repositori) */}
               <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
                 {project.demoUrl && (
                   <Button

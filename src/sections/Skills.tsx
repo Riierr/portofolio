@@ -41,7 +41,7 @@ export const Skills: React.FC = () => {
     <section id="skills" className="relative py-24 md:py-32 overflow-hidden bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Header */}
+        {/* Header Bagian / Judul Section */}
         <SectionHeader
           badgeText="KEAHLIAN & TEKNOLOGI"
           title="Technical Skills &"
@@ -49,7 +49,7 @@ export const Skills: React.FC = () => {
           subtitle="Pengelompokan teknologi yang saya kuasai dan terapkan dalam pengembangan sistem web, analisis data, dan machine learning."
         />
 
-        {/* Category Filter Tabs */}
+        {/* Tab Filter Kategori Keahlian */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12">
           <button
             onClick={() => setSelectedCategory('all')}
@@ -81,7 +81,7 @@ export const Skills: React.FC = () => {
           })}
         </div>
 
-        {/* Skills Cards Grid */}
+        {/* Grid Kartu Keahlian */}
         <div className="space-y-10">
           <AnimatePresence mode="wait">
             {displayedCategories.map((category) => (
@@ -93,7 +93,7 @@ export const Skills: React.FC = () => {
                 transition={{ duration: 0.35 }}
                 className="rounded-3xl bg-slate-50/70 border border-slate-200/90 p-6 sm:p-8 space-y-6 shadow-soft-sm"
               >
-                {/* Category Title & Description Header */}
+                {/* Header Judul & Deskripsi Kategori */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4">
                   <div className="flex items-center gap-3">
                     <div className="p-2.5 rounded-xl bg-sky-100 text-sky-700 border border-sky-200">
@@ -113,7 +113,7 @@ export const Skills: React.FC = () => {
                   </span>
                 </div>
 
-                {/* Skill Badges & Progress Bars Grid */}
+                {/* Grid Kartu Skill & Bilah Kemahiran */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {category.skills.map((skill) => (
                     <div
@@ -138,7 +138,7 @@ export const Skills: React.FC = () => {
                         )}
                       </div>
 
-                      {/* Level Indicator Bar */}
+                      {/* Bilah Indikator Tingkat Kemahiran */}
                       <div className="space-y-1">
                         <div className="flex justify-between text-[11px] text-slate-500 font-medium">
                           <span>{skill.tag}</span>

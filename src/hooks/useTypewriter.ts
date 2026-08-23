@@ -25,7 +25,7 @@ export function useTypewriter({
     let timer: NodeJS.Timeout;
 
     if (isDeleting) {
-      // Deleting letters
+      // Menghapus huruf per huruf
       timer = setTimeout(() => {
         setText((prev) => prev.slice(0, -1));
         if (text.length === 0) {
@@ -34,13 +34,13 @@ export function useTypewriter({
         }
       }, deletingSpeed);
     } else {
-      // Typing letters
+      // Mengetik huruf per huruf
       if (text.length < currentWord.length) {
         timer = setTimeout(() => {
           setText(currentWord.slice(0, text.length + 1));
         }, typingSpeed);
       } else {
-        // Full word typed, pause before deleting
+        // Kata telah diketik lengkap, beri jeda sebelum menghapus
         timer = setTimeout(() => {
           setIsDeleting(true);
         }, pauseDuration);

@@ -52,7 +52,7 @@ export const BackToTop: React.FC = () => {
           aria-label="Kembali ke atas halaman"
           className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-2.5 sm:p-3 rounded-full bg-white/95 text-sky-600 border border-slate-200 shadow-lg backdrop-blur-md flex items-center justify-center group focus:outline-none cursor-pointer"
         >
-          {/* Circular Progress SVG */}
+          {/* Indikator Progres Melingkar (SVG) */}
           <svg className="absolute w-10 h-10 sm:w-12 sm:h-12 -rotate-90 pointer-events-none" viewBox="0 0 44 44">
             <circle
               cx="22"

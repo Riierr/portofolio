@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   GraduationCap,
@@ -10,11 +10,16 @@ import {
   Lightbulb,
   Award,
   Building2,
+  FileText,
 } from 'lucide-react';
 import { PERSONAL_INFO, STATS_DATA } from '../data/portfolioData';
 import { SectionHeader } from '../components/common/SectionHeader';
+import { Button } from '../components/common/Button';
+import { ResumeModal } from '../components/common/ResumeModal';
 
 export const About: React.FC = () => {
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+
   const getStatIcon = (name: string) => {
     switch (name) {
       case 'FolderGit2':
@@ -57,7 +62,7 @@ export const About: React.FC = () => {
     <section id="about" className="relative py-24 md:py-32 overflow-hidden bg-slate-50/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Header */}
+        {/* Header Bagian / Judul Section */}
         <SectionHeader
           badgeText="TENTANG SAYA"
           title="Mengenal Lebih Dekat"
@@ -65,10 +70,10 @@ export const About: React.FC = () => {
           subtitle="Fresh Graduate S1 Teknik Informatika yang berfokus pada integrasi Web Development dan Data Analysis untuk solusi digital yang efektif."
         />
 
-        {/* Main Content Grid */}
+        {/* Grid Konten Utama */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
           
-          {/* Left Column: Real Profile Photo Card */}
+          {/* Kolom Kiri: Kartu Foto Profil */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -78,13 +83,13 @@ export const About: React.FC = () => {
           >
             <div className="relative w-full max-w-sm">
               
-              {/* Soft colorful blur backdrop */}
+              {/* Efek Gradasi Lembut Latar Belakang */}
               <div className="absolute -inset-2 bg-gradient-to-tr from-sky-400/30 via-indigo-400/20 to-purple-400/30 rounded-3xl blur-xl opacity-70" />
 
-              {/* Profile Card Container */}
+              {/* Kontainer Kartu Profil */}
               <div className="relative rounded-3xl bg-white border border-slate-200 p-6 shadow-soft-xl space-y-6">
                 
-                {/* Avatar with Sash Photo */}
+                {/* Foto Profil Wisuda */}
                 <div className="relative mx-auto w-full aspect-[3/4] max-h-[380px] rounded-2xl overflow-hidden bg-slate-100 p-1 border border-slate-200 shadow-inner group">
                   <img
                     src="/profile.jpg"
@@ -93,7 +98,7 @@ export const About: React.FC = () => {
                   />
                   <div className="absolute inset-0 rounded-xl bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60" />
                   
-                  {/* Floating Graduation Sash Badge */}
+                  {/* Lencana Gelar Akademik Melayang */}
                   <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-white/95 border border-slate-200 backdrop-blur-md flex items-center justify-center gap-2 shadow-md">
                     <GraduationCap size={18} className="text-amber-600" />
                     <span className="text-xs font-bold text-slate-800">
@@ -102,7 +107,7 @@ export const About: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Profile Quick Summary */}
+                {/* Ringkasan Cepat Profil */}
                 <div className="text-center space-y-1.5">
                   <h3 className="text-xl font-bold text-slate-900">
                     {PERSONAL_INFO.name}
@@ -115,7 +120,7 @@ export const About: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Quick Spec List */}
+                {/* Daftar Rincian Spesifikasi & Kualifikasi */}
                 <div className="pt-4 border-t border-slate-100 space-y-2.5 text-xs text-slate-700">
                   <div className="flex justify-between">
                     <span className="text-slate-500 font-medium">Gelar Pendidikan:</span>
@@ -135,11 +140,24 @@ export const About: React.FC = () => {
                   </div>
                 </div>
 
+                {/* Tombol Download CV Langsung */}
+                <div className="pt-3 border-t border-slate-100">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setIsResumeModalOpen(true)}
+                    className="w-full text-xs font-bold"
+                    leftIcon={<FileText size={15} />}
+                  >
+                    Pratinjau & Unduh CV (PDF)
+                  </Button>
+                </div>
+
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Bio Narrative & Key Strengths */}
+          {/* Kolom Kanan: Narasi Biografi & Kekuatan Utama */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -161,7 +179,7 @@ export const About: React.FC = () => {
               </p>
             </div>
 
-            {/* 4 Core Pillars Grid */}
+            {/* Grid 4 Pilar Keahlian Utama */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               {keyStrengths.map((strength, index) => (
                 <div
@@ -186,7 +204,7 @@ export const About: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* 4 Requested Statistics Cards */}
+        {/* Kartu Statistik & Pencapaian */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {STATS_DATA.map((stat, idx) => (
             <motion.div
@@ -221,7 +239,13 @@ export const About: React.FC = () => {
           ))}
         </div>
 
+        {/* Modal Pratinjau & Unduh Dokumen CV PDF */}
+        <ResumeModal
+          isOpen={isResumeModalOpen}
+          onClose={() => setIsResumeModalOpen(false)}
+        />
       </div>
     </section>
   );
 };
+

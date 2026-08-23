@@ -56,14 +56,14 @@ export const Hero: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* Left Column: Headlines & CTAs */}
+          {/* Kolom Kiri: Judul Utama & Tombol Aksi */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: 'easeOut' }}
             className="lg:col-span-7 text-center lg:text-left space-y-6"
           >
-            {/* Status Pill Badge */}
+            {/* Lencana Status Ketersediaan Kerja */}
             <div className="inline-flex items-center justify-center lg:justify-start">
               <Badge variant="emerald" dot size="md" className="py-1.5 px-4 shadow-xs font-semibold">
                 <span className="text-emerald-800">
@@ -72,7 +72,7 @@ export const Hero: React.FC = () => {
               </Badge>
             </div>
 
-            {/* Main Greeting & Name */}
+            {/* Sapaan Utama & Nama */}
             <div className="space-y-2">
               <p className="text-slate-500 text-sm sm:text-base font-semibold tracking-wide uppercase flex items-center justify-center lg:justify-start gap-2">
                 <Sparkles size={16} className="text-sky-600" />
@@ -89,7 +89,7 @@ export const Hero: React.FC = () => {
               </p>
             </div>
 
-            {/* Rotating Typewriter Role */}
+            {/* Efek Ketik (Typewriter) Peran/Keahlian */}
             <div className="h-12 sm:h-14 flex items-center justify-center lg:justify-start">
               <div className="text-lg sm:text-xl md:text-2xl font-semibold text-slate-700 flex items-center">
                 <span className="text-slate-500 mr-2">Saya seorang</span>
@@ -100,12 +100,12 @@ export const Hero: React.FC = () => {
               </div>
             </div>
 
-            {/* Concise Bio */}
+            {/* Biografi Singkat */}
             <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed">
               {PERSONAL_INFO.tagline} {PERSONAL_INFO.shortBio}
             </p>
 
-            {/* CTA Buttons */}
+            {/* Tombol Ajakan Bertindak (CTA) */}
             <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
               <Button
                 variant="primary"
@@ -135,7 +135,7 @@ export const Hero: React.FC = () => {
               </Button>
             </div>
 
-            {/* Social Links & Quick Connect */}
+            {/* Tautan Media Sosial & Kontak Cepat */}
             <div className="pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-slate-600">
               <span className="text-xs uppercase tracking-wider text-slate-500 font-bold">
                 Terhubung Langsung:
@@ -169,7 +169,7 @@ export const Hero: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Right Column: Code Card Mockup & Avatar Preview */}
+          {/* Kolom Kanan: Mockup Kartu Kode & Pratinjau Profil */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -178,13 +178,13 @@ export const Hero: React.FC = () => {
           >
             <div className="relative mx-auto max-w-md lg:max-w-none">
               
-              {/* Outer Subtle Glow */}
+              {/* Efek Cahaya Halus di Latar */}
               <div className="absolute -inset-2 bg-gradient-to-r from-sky-400/20 via-blue-500/20 to-indigo-500/20 rounded-3xl blur-xl opacity-70 pointer-events-none" />
 
-              {/* Clean White Code Card */}
+              {/* Kartu Editor Kode */}
               <div className="relative rounded-2xl bg-white border border-slate-200/90 shadow-soft-xl overflow-hidden">
                 
-                {/* Editor Header */}
+                {/* Header Editor Kode */}
                 <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <div className="w-3 h-3 rounded-full bg-rose-400" />
@@ -202,7 +202,7 @@ export const Hero: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Code Content */}
+                {/* Konten Kode */}
                 <div className="p-5 font-mono text-xs sm:text-sm leading-relaxed text-slate-800 space-y-1.5 overflow-x-auto bg-slate-900 text-slate-100 rounded-b-2xl">
                   <p>
                     <span className="text-purple-400">const</span>{' '}
@@ -243,7 +243,7 @@ export const Hero: React.FC = () => {
                   <p>{'};'}</p>
                 </div>
 
-                {/* Card Footer Badge */}
+                {/* Footer Kartu Editor */}
                 <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600 font-mono">
                   <span className="flex items-center gap-1.5 text-emerald-700 font-semibold">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -253,7 +253,7 @@ export const Hero: React.FC = () => {
                 </div>
               </div>
 
-              {/* Floating Profile Badge */}
+              {/* Lencana Gelar Melayang */}
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
@@ -263,7 +263,7 @@ export const Hero: React.FC = () => {
                 <span>Sarjana Komputer (S.Kom)</span>
               </motion.div>
 
-              {/* Floating Skill Badge */}
+              {/* Lencana Keahlian Melayang */}
               <motion.div
                 animate={{ y: [0, 6, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
@@ -277,7 +277,7 @@ export const Hero: React.FC = () => {
 
         </div>
 
-        {/* Scroll Prompt */}
+        {/* Petunjuk Scroll ke Bawah */}
         <div className="mt-14 flex justify-center">
           <button
             onClick={() => handleScrollTo('about')}
@@ -289,7 +289,7 @@ export const Hero: React.FC = () => {
           </button>
         </div>
 
-        {/* Resume PDF Preview & Download Modal */}
+        {/* Modal Pratinjau & Unduh Dokumen CV PDF */}
         <ResumeModal
           isOpen={isResumeModalOpen}
           onClose={() => setIsResumeModalOpen(false)}

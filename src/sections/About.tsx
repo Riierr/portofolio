@@ -61,7 +61,7 @@ export const About: React.FC = () => {
   return (
     <section id="about" className="relative py-24 md:py-32 overflow-hidden bg-slate-50/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Header Bagian / Judul Section */}
         <SectionHeader
           badgeText="TENTANG SAYA"
@@ -72,7 +72,7 @@ export const About: React.FC = () => {
 
         {/* Grid Konten Utama */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
-          
+
           {/* Kolom Kiri: Kartu Foto Profil */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -82,13 +82,13 @@ export const About: React.FC = () => {
             className="lg:col-span-5 flex justify-center"
           >
             <div className="relative w-full max-w-sm">
-              
+
               {/* Efek Gradasi Lembut Latar Belakang */}
               <div className="absolute -inset-2 bg-gradient-to-tr from-sky-400/30 via-indigo-400/20 to-purple-400/30 rounded-3xl blur-xl opacity-70" />
 
               {/* Kontainer Kartu Profil */}
               <div className="relative rounded-3xl bg-white border border-slate-200 p-6 shadow-soft-xl space-y-6">
-                
+
                 {/* Foto Profil Wisuda */}
                 <div className="relative mx-auto w-full aspect-[3/4] max-h-[380px] rounded-2xl overflow-hidden bg-slate-100 p-1 border border-slate-200 shadow-inner group">
                   <img
@@ -97,7 +97,7 @@ export const About: React.FC = () => {
                     className="w-full h-full object-cover object-top rounded-xl group-hover:scale-102 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 rounded-xl bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60" />
-                  
+
                   {/* Lencana Gelar Akademik Melayang */}
                   <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-white/95 border border-slate-200 backdrop-blur-md flex items-center justify-center gap-2 shadow-md">
                     <GraduationCap size={18} className="text-amber-600" />
@@ -113,7 +113,7 @@ export const About: React.FC = () => {
                     {PERSONAL_INFO.name}
                   </h3>
                   <p className="text-xs text-sky-700 font-mono font-semibold">
-                    {PERSONAL_INFO.role} (IPK 3.65)
+                    {PERSONAL_INFO.role}
                   </p>
                   <p className="text-xs text-slate-500">
                     {PERSONAL_INFO.location}
@@ -125,10 +125,6 @@ export const About: React.FC = () => {
                   <div className="flex justify-between">
                     <span className="text-slate-500 font-medium">Gelar Pendidikan:</span>
                     <span className="font-bold text-slate-900">Sarjana Komputer (S.Kom)</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500 font-medium">IPK Kelulusan:</span>
-                    <span className="font-bold text-sky-700">3.65 / 4.00</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500 font-medium">Bidang Minat:</span>

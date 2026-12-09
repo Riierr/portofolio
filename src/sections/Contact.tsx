@@ -108,7 +108,7 @@ export const Contact: React.FC = () => {
                 Terbuka untuk Peluang Karir & Proyek
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Sebagai Fresh Graduate S1 Teknik Informatika (IPK 3.65), saya siap untuk posisi <strong>Junior Web Developer</strong>, <strong>Frontend / Backend Engineer</strong>, atau <strong>Data Analyst</strong> secara Full-time, On-site maupun Remote.
+                Sebagai Fresh Graduate S1 Teknik Informatika, saya siap untuk posisi <strong>Junior Web Developer</strong>, <strong>Frontend / Backend Engineer</strong>, atau <strong>Data Analyst</strong> secara Full-time, On-site maupun Remote.
               </p>
 
               <div className="flex items-center gap-2 text-xs text-slate-500 font-mono pt-1">

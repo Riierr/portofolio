@@ -218,10 +218,6 @@ export const Hero: React.FC = () => {
                     <span className="text-emerald-300">'S1 Teknik Informatika'</span>,
                   </p>
                   <p className="pl-4">
-                    <span className="text-slate-400">gpa:</span>{' '}
-                    <span className="text-amber-300 font-bold">3.65</span>,
-                  </p>
-                  <p className="pl-4">
                     <span className="text-slate-400">skripsi:</span>{' '}
                     <span className="text-sky-200">'Model Algoritma C4.5'</span>,
                   </p>
@@ -249,7 +245,7 @@ export const Hero: React.FC = () => {
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     Status: Siap Berkontribusi
                   </span>
-                  <span>IPK 3.65</span>
+                  <span>S1 Teknik Informatika</span>
                 </div>
               </div>
 

@@ -13,13 +13,13 @@ export const PERSONAL_INFO = {
   role: 'Fresh Graduate Teknik Informatika',
   headline: 'Turning Ideas into Digital Solutions.',
   tagline: 'Fresh Graduate Teknik Informatika yang Berfokus pada Pengembangan Website, Analisis Data, dan Solusi Digital.',
-  shortBio: 'Saya adalah seorang Fresh Graduate S1 Teknik Informatika dengan IPK 3,65 yang memiliki ketertarikan dalam bidang Web Development, Data Analysis, dan pengembangan solusi digital. Saya memiliki pengalaman dalam mengembangkan berbagai project berbasis web, mengolah dan menganalisis data, serta menerapkan teknologi untuk membantu menyelesaikan permasalahan secara efektif.',
+  shortBio: 'Saya adalah seorang Fresh Graduate S1 Teknik Informatika yang memiliki ketertarikan dalam bidang Web Development, Data Analysis, dan pengembangan solusi digital. Saya memiliki pengalaman dalam mengembangkan berbagai project berbasis web, mengolah dan menganalisis data, serta menerapkan teknologi untuk membantu menyelesaikan permasalahan secara efektif.',
   fullBio: 'Saya terbiasa mempelajari teknologi baru dan memiliki semangat untuk terus mengembangkan kemampuan di bidang teknologi informasi. Berpengalaman dalam perancangan sistem informasi, implementasi machine learning algoritma C4.5 untuk data stunting, serta pengembangan aplikasi web modern yang solutif.',
   email: 'muharrir011@gmail.com',
   phone: '+62 822-8008-7570',
   location: 'Aceh Utara / Lhokseumawe / Remote',
   status: 'Open to Work / Siap Berkontribusi',
-  education: 'S1 Teknik Informatika - IPK 3.65 / 4.00 (S.Kom)',
+  education: 'S1 Teknik Informatika (S.Kom)',
   avatarUrl: '/profile.jpg',
   roles: [
     'Fresh Graduate Informatics',
@@ -41,10 +41,10 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const STATS_DATA: StatItem[] = [
   {
-    label: 'IPK Kelulusan (GPA)',
-    value: '3.65',
-    suffix: '/ 4.00',
-    description: 'Sarjana Komputer (S.Kom) S1 Teknik Informatika dengan performa akademik solid.',
+    label: 'Gelar Pendidikan',
+    value: 'S.Kom',
+    suffix: 'S1',
+    description: 'Lulusan S1 Teknik Informatika dengan fokus Rekayasa Perangkat Lunak & Data.',
     iconName: 'GraduationCap',
   },
   {
@@ -244,7 +244,7 @@ export const EXPERIENCES_DATA: ExperienceItem[] = [
     location: 'Indonesia',
     period: 'Lulusan Sarjana Komputer',
     type: 'education',
-    description: 'Lulus dengan IPK 3.65 / 4.00 dengan spesialisasi pada Rekayasa Perangkat Lunak, Data Mining, dan Machine Learning.',
+    description: 'Lulusan S1 Teknik Informatika dengan spesialisasi pada Rekayasa Perangkat Lunak, Data Mining, dan Machine Learning.',
     responsibilities: [
       'Skripsi: "Implementasi Model Algoritma C4.5 untuk Klasifikasi Status Stunting di Kabupaten Aceh Utara"',
       'Fokus Keahlian: Pemrograman Web (React, Laravel, PHP, JS/TS), Basis Data (MySQL, PostgreSQL), dan Analisis Data (Python, Scikit-learn).',

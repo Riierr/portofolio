@@ -25,7 +25,7 @@ export const ResumeDocument: React.FC<ResumeDocumentProps> = ({
               {PERSONAL_INFO.name}
             </h1>
             <p className="text-xs sm:text-sm font-bold text-sky-700 mt-0.5">
-              Fresh Graduate S1 Teknik Informatika (IPK 3.65) | Web Developer & Data Enthusiast
+              Fresh Graduate S1 Teknik Informatika | Web Developer & Data Enthusiast
             </p>
           </div>
           <div className="w-14 h-14 rounded-xl overflow-hidden border border-slate-300 bg-slate-950 shrink-0">
@@ -84,7 +84,6 @@ export const ResumeDocument: React.FC<ResumeDocumentProps> = ({
         <div className="space-y-0.5">
           <div className="flex justify-between items-baseline text-xs font-bold text-slate-900">
             <span>Sarjana Komputer (S.Kom) — S1 Teknik Informatika</span>
-            <span className="font-mono text-sky-700 text-[11px]">IPK: 3.65 / 4.00</span>
           </div>
           <p className="text-[10.5px] text-slate-600 font-medium">
             Fokus: Rekayasa Perangkat Lunak, Data Mining, dan Pengembangan Sistem Web.
